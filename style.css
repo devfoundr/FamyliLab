@@ -2,7 +2,7 @@
 Theme Name: Дентал Лаб
 Author: Dental Lab
 Description: Тема для гнатологической зуботехнической лаборатории «Фэмили Лаб» (сайт для врачей и клиник). Контакты, тексты, фото и списки — в «Внешний вид → Настроить → Зуботехническая лаборатория».
-Version: 8.0.0
+Version: 8.1.0
 Requires at least: 5.8
 Requires PHP: 7.4
 License: GPL-2.0-or-later
@@ -303,3 +303,13 @@ body{font-size:16px}
 }
 @media(max-width:700px){.about-in{padding:72px 20px}}
 @media(prefers-reduced-motion:reduce){.step-bg{transition:none}}
+
+/* v8.1: фото справа, протез не прячется под заголовком; карточки преимуществ заходят на фото */
+@media(min-width:901px){
+.hero-photo{padding:96px 0 168px}
+.hero-photo .hero-bg{left:auto;right:0;width:68%;filter:saturate(.78) contrast(1.02)}
+.hero-photo::after{background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 32%,rgba(245,243,239,.72) 42%,rgba(245,243,239,0) 60%),linear-gradient(0deg,rgba(245,243,239,.55) 0%,rgba(245,243,239,0) 22%)}
+.hero-photo+.facts-sec{position:relative;z-index:2;margin-top:-88px}
+.hero-photo+.facts-sec .facts li{box-shadow:0 1px 2px rgba(21,26,29,.05),0 18px 40px -18px rgba(21,26,29,.28)}
+}
+@media(max-width:900px){.hero-photo .hero-bg{filter:saturate(.78)}.facts-sec{padding-top:8px}}
