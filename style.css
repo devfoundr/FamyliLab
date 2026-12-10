@@ -2,7 +2,7 @@
 Theme Name: Дентал Лаб
 Author: Dental Lab
 Description: Тема для гнатологической зуботехнической лаборатории «Фэмили Лаб» (сайт для врачей и клиник). Контакты, тексты, фото и списки — в «Внешний вид → Настроить → Зуботехническая лаборатория».
-Version: 7.1.0
+Version: 8.0.0
 Requires at least: 5.8
 Requires PHP: 7.4
 License: GPL-2.0-or-later
@@ -256,3 +256,50 @@ body{font-size:16px}
 .ill-label text,.ill-legend text{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mbar,.btn{transition:none}.ill-dot,.ill-posselt .ill-env{animation:none}.ill-dot{offset-distance:62%}}
+
+/* ===== v8: фото на фонах ===== */
+/* Первый экран: фото протеза во весь экран, слева светлая подложка под текст */
+.hero-photo{min-height:min(88svh,860px);display:flex;align-items:center;padding:96px 0}
+.hero-photo::before{display:none}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,243,239,.97) 0%,rgba(245,243,239,.93) 34%,rgba(245,243,239,.55) 58%,rgba(245,243,239,.05) 85%);pointer-events:none}
+.hero-photo .wrap{z-index:1;grid-template-columns:minmax(0,640px);width:100%}
+.hero-photo .eyebrow{background:rgba(255,255,255,.85)}
+/* «О лаборатории» — один экран: текст слева, фото команды справа до края */
+.about-screen{padding:0;background:var(--bg)}
+.about-in{display:grid;grid-template-columns:1fr;max-width:1200px;margin:0 auto;padding:112px 28px}
+.about-screen.has-photo .about-in{max-width:none;grid-template-columns:1fr 1fr;min-height:min(100svh,900px);padding:0}
+.about-copy{align-self:center;max-width:620px}
+.has-photo .about-copy{padding:96px 64px 96px max(28px,calc((100vw - 1200px)/2 + 28px));max-width:none}
+.about-copy p{font-size:1.12rem;line-height:1.7}
+.about-photo{margin:0;position:relative;min-height:420px}
+.about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.about-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0,rgba(245,243,239,0) 18%);pointer-events:none}
+/* Candulor: размытое фото на фоне */
+.band-photo{isolation:isolate}
+.band-photo .band-bg{z-index:-2;position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(14px) saturate(.7);transform:scale(1.05)}
+.band-photo::before{background:linear-gradient(180deg,rgba(29,40,46,.84),rgba(29,40,46,.92));z-index:-1}
+.band-photo .points li{background:rgba(37,51,58,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* Как проходит работа: у каждого шага фото на фоне */
+.steps-photo{gap:16px}
+.steps-photo li{padding:28px 24px 26px;min-height:340px;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:var(--dark);color:#fff;isolation:isolate}
+.steps.steps-photo li::after{display:block!important}
+.steps-photo li::after{content:"";position:absolute;inset:0;top:0;left:0;right:0;height:auto;background:linear-gradient(180deg,rgba(29,40,46,.25) 0%,rgba(29,40,46,.55) 45%,rgba(29,40,46,.93) 100%);z-index:-1;display:block}
+.steps-photo li::before{top:24px;left:24px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.step-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.steps-photo li:hover .step-bg{transform:scale(1.05)}
+.steps-photo h3{color:#fff}.steps-photo p{color:#d6e0e4}
+@media(max-width:900px){
+.hero-photo{display:block;min-height:0;padding:0 0 56px}
+.hero-photo .hero-bg{position:relative;display:block;height:min(56vw,320px)}
+.hero-photo::after{display:none}
+.hero-photo .wrap{padding-top:32px}
+.about-screen.has-photo .about-in{grid-template-columns:1fr;min-height:0}
+.has-photo .about-copy{padding:72px 20px 32px}
+.about-photo{min-height:0;aspect-ratio:4/3}
+.about-photo::after{background:linear-gradient(180deg,var(--bg) 0,rgba(245,243,239,0) 14%)}
+.steps-photo li{min-height:260px}
+.steps.steps-photo li::after{display:block!important}
+}
+@media(max-width:700px){.about-in{padding:72px 20px}}
+@media(prefers-reduced-motion:reduce){.step-bg{transition:none}}
